@@ -1,0 +1,60 @@
+name: Sync events
+
+# Daily: regenerate the event catalog (trigger samples, the "New Event" list) from the live Crossly webhook docs.
+# When it changed: prove the piece still builds and passes in activepieces, bump the patch version, commit, tag and
+# start the release. Nothing happens on days with no change.
+on:
+  schedule:
+    - cron: '29 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/generate-events.mjs
+      - id: diff
+        run: |
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; git diff --stat; fi
+      - uses: oven-sh/setup-bun@v2
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          bun-version: 1.4.4
+      - if: steps.diff.outputs.changed == 'true'
+        run: scripts/in-upstream.sh "$RUNNER_TEMP/activepieces"
+      - name: Bump, commit, tag and release
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -e "
+            const fs = require('fs');
+            const p = JSON.parse(fs.readFileSync('piece/package.json', 'utf8'));
+            const [a, b, c] = p.version.split('.').map(Number);
+            p.version = [a, b, c + 1].join('.');
+            fs.writeFileSync('piece/package.json', JSON.stringify(p, null, 2) + '\n');
+            console.log(p.version);
+          ")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add piece
+          git commit -m "Sync Crossly event catalog (v${version})"
+          git tag "v${version}"
+          git push origin HEAD "v${version}"
+          # A tag pushed with GITHUB_TOKEN does not start other workflows; a dispatch does.
+          gh workflow run release.yml --ref "v${version}"

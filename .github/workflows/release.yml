@@ -1,0 +1,86 @@
+name: Release
+
+# Tag vX.Y.Z (matching piece/package.json) -> build, lint and test in activepieces, bundle with activepieces' own
+# bundler, attest, GitHub Release, then npm publish with provenance (when vars.PUBLISH_NPM is 'true').
+# Manual runs build and attest the package without releasing it.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      tarball: ${{ steps.pack.outputs.tarball }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Tag matches piece/package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(node -p "require('./piece/package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: node scripts/generate-events.mjs --check
+      - run: scripts/in-upstream.sh "$RUNNER_TEMP/activepieces"
+      - id: pack
+        run: |
+          scripts/pack.sh "$RUNNER_TEMP/activepieces"
+          echo "tarball=$(cd out && ls *.tgz | head -n 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: out/${{ steps.pack.outputs.tarball }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ needs.build.outputs.tarball }}
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${GITHUB_REF_NAME}" "${{ needs.build.outputs.tarball }}"
+          --repo "${GITHUB_REPOSITORY}" --title "${GITHUB_REF_NAME}" --generate-notes --verify-tag
+
+  publish:
+    needs: [build, release]
+    if: vars.PUBLISH_NPM == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - name: npm 11 (trusted publishing + provenance)
+        run: npm install -g npm@latest
+      - name: npm publish (with provenance)
+        run: npm publish "${{ needs.build.outputs.tarball }}" --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
