@@ -9,7 +9,16 @@ WORK="${1:-$ROOT/.upstream}"
 NPM_NAME="activepieces-piece-crossly"
 DEST="$WORK/packages/pieces/community/crossly"
 
-(cd "$WORK" && npx turbo run bundle --filter=@activepieces/piece-crossly)
+# Exactly what upstream's release-pieces.yml does (tools/scripts/utils/publish-npm-package.ts): call the bundler
+# function directly; the built CLI binary cannot resolve its own deps from dist/.
+cat > "$WORK/tools/scripts/pieces/crossly-bundle.ts" <<'TS'
+import { preparePieceDistForPublish } from '../../../packages/cli/src/lib/utils/prepare-piece-utils'
+preparePieceDistForPublish(process.argv[2]).catch((error) => {
+  console.error(error)
+  process.exit(1)
+})
+TS
+(cd "" && npx ts-node -r tsconfig-paths/register -P packages/server/engine/tsconfig.lib.json tools/scripts/pieces/crossly-bundle.ts packages/pieces/community/crossly)
 
 node - "$DEST/dist/package.json" "$NPM_NAME" <<'JS'
 const fs = require('fs');
