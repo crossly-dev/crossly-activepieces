@@ -6,7 +6,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="${1:-$ROOT/.upstream}"
-NPM_NAME="activepieces-piece-crossly"
+NPM_NAME="@crossly/piece-crossly"
 DEST="$WORK/packages/pieces/community/crossly"
 
 # Exactly what upstream's release-pieces.yml does (tools/scripts/utils/publish-npm-package.ts): call the bundler
