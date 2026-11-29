@@ -18,7 +18,7 @@ preparePieceDistForPublish(process.argv[2]).catch((error) => {
   process.exit(1)
 })
 TS
-(cd "" && npx ts-node -r tsconfig-paths/register -P packages/server/engine/tsconfig.lib.json tools/scripts/pieces/crossly-bundle.ts packages/pieces/community/crossly)
+(cd "$WORK" && npx ts-node -r tsconfig-paths/register -P packages/server/engine/tsconfig.lib.json tools/scripts/pieces/crossly-bundle.ts packages/pieces/community/crossly)
 
 node - "$DEST/dist/package.json" "$NPM_NAME" <<'JS'
 const fs = require('fs');
