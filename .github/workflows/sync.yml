@@ -35,6 +35,12 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         with:
           bun-version: 1.4.4
+      - uses: actions/cache@v6
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: bun-${{ runner.os }}-
       - if: steps.diff.outputs.changed == 'true'
         run: scripts/in-upstream.sh "$RUNNER_TEMP/activepieces"
       - name: Bump, commit, tag and release

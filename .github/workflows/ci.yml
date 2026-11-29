@@ -5,7 +5,9 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'LICENSE', '.github/dependabot.yml']
   pull_request:
+    paths-ignore: ['**.md', 'LICENSE', '.github/dependabot.yml']
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
@@ -41,4 +43,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: bun-${{ runner.os }}-
       - run: scripts/in-upstream.sh "$RUNNER_TEMP/activepieces"

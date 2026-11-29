@@ -25,6 +25,11 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: bun-${{ runner.os }}-
       - name: Tag matches piece/package.json version
         if: startsWith(github.ref, 'refs/tags/')
         run: test "v$(node -p "require('./piece/package.json').version")" = "${GITHUB_REF_NAME}"
