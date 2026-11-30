@@ -21,7 +21,7 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     "key": "sale.detected",
     "group": "Sales",
     "name": "Sale detected",
-    "description": "A new sale was detected on any platform.",
+    "description": "A new sale was detected on any platform. Carries `channel` (retail, wholesale, auction, live, world, pos), `invoiceId` and `poReference`.",
     "sample": {
       "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
       "type": "sale.detected",
@@ -43,7 +43,7 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     "key": "order.created",
     "group": "Sales",
     "name": "Order created",
-    "description": "An order was created from a sale.",
+    "description": "An order was created from a sale. Carries `channel` (retail, wholesale, auction, live, world, pos), `invoiceId` and `poReference`.",
     "sample": {
       "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
       "type": "order.created",
@@ -262,6 +262,160 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "listing.sold",
+    "group": "Sales",
+    "name": "Item sold",
+    "description": "A listing sold on any marketplace: the listing, order, sale, buyer and amounts in cents. One per order line.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.sold",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.sold trigger item"
+      }
+    }
+  },
+  {
+    "key": "order.returned",
+    "group": "Sales",
+    "name": "Order returned",
+    "description": "The buyer returned an order (a return closed with the item back).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "order.returned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.order.returned trigger item"
+      }
+    }
+  },
+  {
+    "key": "order.disputed",
+    "group": "Sales",
+    "name": "Order disputed",
+    "description": "A buyer opened a case or a chargeback on an order: the reason and the deadline to respond.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "order.disputed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.order.disputed trigger item"
+      }
+    }
+  },
+  {
+    "key": "order.dispute_closed",
+    "group": "Sales",
+    "name": "Dispute closed",
+    "description": "A case on an order closed: who it was decided for and any amount refunded.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "order.dispute_closed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.order.dispute_closed trigger item"
+      }
+    }
+  },
+  {
+    "key": "order.ship_by_soon",
+    "group": "Sales",
+    "name": "Ship-by date close",
+    "description": "An unshipped order is close to its marketplace ship-by date.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "order.ship_by_soon",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.order.ship_by_soon trigger item"
+      }
+    }
+  },
+  {
+    "key": "order.ship_by_overdue",
+    "group": "Sales",
+    "name": "Ship-by date missed",
+    "description": "An unshipped order passed its marketplace ship-by date.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "order.ship_by_overdue",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.order.ship_by_overdue trigger item"
+      }
+    }
+  },
+  {
+    "key": "tracking.updated",
+    "group": "Sales",
+    "name": "Tracking updated",
+    "description": "A shipment's carrier status moved: in transit, out for delivery, an exception.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "tracking.updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.tracking.updated trigger item"
+      }
+    }
+  },
+  {
+    "key": "payout.sent",
+    "group": "Sales",
+    "name": "Payout sent",
+    "description": "A marketplace or Crossly payout was sent to your bank: amount in cents and the expected arrival.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "payout.sent",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.payout.sent trigger item"
+      }
+    }
+  },
+  {
+    "key": "payout.released",
+    "group": "Sales",
+    "name": "Payout released",
+    "description": "Funds held for an order were released and are available to pay out.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "payout.released",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.payout.released trigger item"
+      }
+    }
+  },
+  {
+    "key": "payout.failed",
+    "group": "Sales",
+    "name": "Payout failed",
+    "description": "A payout did not go through: the amount and the reason the processor gave.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "payout.failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.payout.failed trigger item"
+      }
+    }
+  },
+  {
+    "key": "feedback.received",
+    "group": "Sales",
+    "name": "Feedback received",
+    "description": "A buyer left feedback or a rating on an order.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "feedback.received",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.feedback.received trigger item"
+      }
+    }
+  },
+  {
     "key": "order.tracking_requested",
     "group": "Sales",
     "name": "Tracking requested",
@@ -391,6 +545,903 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
           "expiresAt": "2026-11-18T14:17:11.000Z"
         },
         "at": "2026-11-18T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.transferred",
+    "group": "Sales",
+    "name": "Passport transferred",
+    "description": "The item sold and its passport moved to the new owner: the marketplace it sold on.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.transferred",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "channel": "ebay",
+        "orderId": "5e6f7a8b-…",
+        "source": "system",
+        "occurredAt": "2026-11-27T09:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.claimed",
+    "group": "Sales",
+    "name": "Passport claimed",
+    "description": "The new owner claimed the passport: they tapped the tag or entered the transfer code.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.claimed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "via": "transfer_code",
+        "source": "web",
+        "occurredAt": "2026-11-29T18:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "live.show_scheduled",
+    "group": "Sales",
+    "name": "Live show scheduled",
+    "description": "One of your Crossly Live shows was scheduled: when it starts and when the 15-minute reminder is due.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "live.show_scheduled",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.live.show_scheduled trigger item"
+      }
+    }
+  },
+  {
+    "key": "live.show_started",
+    "group": "Sales",
+    "name": "Live show started",
+    "description": "One of your Crossly Live shows started.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "live.show_started",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.live.show_started trigger item"
+      }
+    }
+  },
+  {
+    "key": "live.show_ended",
+    "group": "Sales",
+    "name": "Live show ended",
+    "description": "One of your Crossly Live shows ended: viewers and sales.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "live.show_ended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.live.show_ended trigger item"
+      }
+    }
+  },
+  {
+    "key": "rental.requested",
+    "group": "Sales",
+    "name": "Rental requested",
+    "description": "A renter asked to book an item that needs approval; the card is authorized, not charged.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.requested",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.booked",
+    "group": "Sales",
+    "name": "Rental booked",
+    "description": "A rental was booked and paid: instantly, or when the seller approved the request.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.booked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.declined",
+    "group": "Sales",
+    "name": "Rental declined",
+    "description": "The seller declined a rental request, or it lapsed unanswered; the hold was released.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.declined",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.cancelled",
+    "group": "Sales",
+    "name": "Rental cancelled",
+    "description": "A rental was cancelled before it shipped; carries the rent refunded under the cancellation tiers.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.cancelled",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.shipped",
+    "group": "Sales",
+    "name": "Rental shipped",
+    "description": "The item shipped to the renter, with the outbound tracking.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.shipped",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.delivered",
+    "group": "Sales",
+    "name": "Rental delivered",
+    "description": "The item reached the renter (the carrier, or the renter confirming it).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.delivered",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.extended",
+    "group": "Sales",
+    "name": "Rental extended",
+    "description": "The renter paid for more days; carries the new end date.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.extended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.returned",
+    "group": "Sales",
+    "name": "Rental returned",
+    "description": "The item came back to the seller; carries any late days and late fee.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.returned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.claim_filed",
+    "group": "Sales",
+    "name": "Deposit claim filed",
+    "description": "The seller claimed part of the deposit for damage, with the amount, note and photos.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.claim_filed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.deposit_released",
+    "group": "Sales",
+    "name": "Deposit released",
+    "description": "The rental closed: the deposit, less any claim and late fee, went back to the renter.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.deposit_released",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.bought_out",
+    "group": "Sales",
+    "name": "Rental bought out",
+    "description": "The renter bought the item they were renting; rent paid is credited per the rent-to-own share.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.bought_out",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.not_returned",
+    "group": "Sales",
+    "name": "Rental not returned",
+    "description": "A rental is past due long enough to be reported not returned; the deposit is kept.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.not_returned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.extension_requested",
+    "group": "Sales",
+    "name": "Rental extension requested",
+    "description": "The renter asked for more days; carries the days, the new end date and the price. Approve or decline it on the rental.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.extension_requested",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 3,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "extension_requested",
+        "newEnd": "2026-12-10",
+        "cents": 4500,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.return_shipped",
+    "group": "Sales",
+    "name": "Rental shipped back",
+    "description": "The renter sent the item back, with the return tracking.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.return_shipped",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "return_shipped",
+        "tracking": "9400111899223344556677",
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.inspected",
+    "group": "Sales",
+    "name": "Rental inspected",
+    "description": "The seller inspected the returned item with its photos; carries the checklist items that were not OK.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.inspected",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "inspected",
+        "issues": [
+          "lens cap"
+        ],
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.overdue",
+    "group": "Sales",
+    "name": "Rental overdue",
+    "description": "A rental is past its return date (sent on the second late day and when the deposit can be claimed); carries the late days.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.overdue",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "late",
+        "lateDays": 2,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.claim_disputed",
+    "group": "Sales",
+    "name": "Deposit claim disputed",
+    "description": "The renter disputed a deposit claim; Crossly reviews it and decides.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.claim_disputed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "claim_disputed",
+        "note": "It was already scratched",
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.claim_resolved",
+    "group": "Sales",
+    "name": "Deposit claim resolved",
+    "description": "A disputed deposit claim was decided; carries the amount that stands.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.claim_resolved",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 3000,
+        "kind": "claim_resolved",
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.pickup_due",
+    "group": "Sales",
+    "name": "Rental ships out tomorrow",
+    "description": "A booked rental starts tomorrow and has not shipped yet (the daily rentals sweep).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.pickup_due",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "pickup_due",
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.return_due",
+    "group": "Sales",
+    "name": "Rental due back tomorrow",
+    "description": "A rental is due to ship back tomorrow (the daily rentals sweep).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.return_due",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "out",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "kind": "return_due",
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "rental.status_changed",
+    "group": "Sales",
+    "name": "Rental step",
+    "description": "Any later step of a rental (shipped, delivered, extended, returned, late...): the step as status.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "rental.status_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.rental.status_changed trigger item"
+      }
+    }
+  },
+  {
+    "key": "layaway.payment",
+    "group": "Sales",
+    "name": "Layaway payment",
+    "description": "A layaway plan received a payment: the amount and what is left.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "layaway.payment",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.layaway.payment trigger item"
+      }
+    }
+  },
+  {
+    "key": "vault.sale_assigned",
+    "group": "Sales",
+    "name": "Sale assigned (vault or own stock)",
+    "description": "A sale of an item with vaulted units: how many the vault ships and how many you ship, by your Sell from first choice.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "vault.sale_assigned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "orderId": "00000000-0000-4000-8000-000000000001",
+        "inventoryItemId": "00000000-0000-4000-8000-000000000004",
+        "sellFrom": "warehouse_first",
+        "vaultShips": 0,
+        "sellerShips": 1
+      }
+    }
+  },
+  {
+    "key": "group_buy.created",
+    "group": "Sales",
+    "name": "Group buy started",
+    "description": "You started a group buy: listing, price tiers by committed quantity, goal, deadline and payment mode.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "listingSlug": "vintage-levis-501-w32",
+        "tiers": [
+          {
+            "minQty": 50,
+            "priceCents": 4000
+          },
+          {
+            "minQty": 100,
+            "priceCents": 3500
+          }
+        ],
+        "goalQty": 100,
+        "paymentMode": "authorize",
+        "endsAt": "2026-12-01T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "group_buy.updated",
+    "group": "Sales",
+    "name": "Group buy edited",
+    "description": "A group buy you run was edited (copy, visibility, placement, tiers before anyone joined).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "fields": [
+          "shareCopy",
+          "visibility"
+        ]
+      }
+    }
+  },
+  {
+    "key": "group_buy.joined",
+    "group": "Sales",
+    "name": "Buyer joined a group buy",
+    "description": "A buyer committed units to your group buy: quantity, committed total and the price reached (never who).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.joined",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "quantity": 2,
+        "committedQty": 52,
+        "unitPriceCents": 4000
+      }
+    }
+  },
+  {
+    "key": "group_buy.left",
+    "group": "Sales",
+    "name": "Buyer left a group buy",
+    "description": "A buyer withdrew from your group buy; their hold or charge was released or refunded.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.left",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "quantity": 2,
+        "committedQty": 50
+      }
+    }
+  },
+  {
+    "key": "group_buy.tier_reached",
+    "group": "Sales",
+    "name": "Group buy tier reached",
+    "description": "Committed units reached a lower price tier: the new unit price and the next tier.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.tier_reached",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "committedQty": 100,
+        "unitPriceCents": 3500,
+        "next": null
+      }
+    }
+  },
+  {
+    "key": "group_buy.extended",
+    "group": "Sales",
+    "name": "Group buy extended",
+    "description": "The deadline moved: by you, or once by the goal-miss policy.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.extended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "endsAt": "2026-12-04T00:00:00.000Z",
+        "reason": "goal_missed"
+      }
+    }
+  },
+  {
+    "key": "group_buy.closed",
+    "group": "Sales",
+    "name": "Group buy closed",
+    "description": "The group buy closed and charged its buyers at the reached price: units, price and revenue.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.closed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "committedQty": 104,
+        "unitPriceCents": 3500,
+        "revenueCents": 364000,
+        "reason": "deadline",
+        "sourceDropId": null
+      }
+    }
+  },
+  {
+    "key": "group_buy.cancelled",
+    "group": "Sales",
+    "name": "Group buy cancelled",
+    "description": "The group buy was cancelled (by you, or for missing its minimum) and every buyer was released or refunded.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "group_buy.cancelled",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "reason": "goal_missed",
+        "buyers": 12
+      }
+    }
+  },
+  {
+    "key": "loyalty.tier_changed",
+    "group": "Sales",
+    "name": "Loyalty tier changed",
+    "description": "A loyalty club member moved up or down a tier (or was placed by hand): from, to and the perks granted or revoked.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "loyalty.tier_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "clubId": "5d9c0000-0000-4000-8000-000000000002",
+        "memberId": "a1b20000-0000-4000-8000-000000000003",
+        "from": "Regular",
+        "to": "VIP",
+        "reason": "qualified",
+        "granted": [
+          "free_shipping"
+        ],
+        "revoked": []
+      }
+    }
+  },
+  {
+    "key": "loyalty.points_awarded",
+    "group": "Sales",
+    "name": "Loyalty points awarded",
+    "description": "A member earned points outside checkout: a hunt prize, an event check-in, a verified photo review or a captured group buy (source, points, new balance).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "loyalty.points_awarded",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "clubId": "5d9c0000-0000-4000-8000-000000000002",
+        "memberId": "a1b20000-0000-4000-8000-000000000003",
+        "source": "event_checkin",
+        "ref": "c0ffee00-0000-4000-8000-000000000004",
+        "points": 50,
+        "balance": 650
+      }
+    }
+  },
+  {
+    "key": "loyalty.reward_redeemed",
+    "group": "Sales",
+    "name": "Loyalty reward redeemed",
+    "description": "A member spent points on a reward from your rewards shelf: the reward, its cost, the perk granted and the balance left.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "loyalty.reward_redeemed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "clubId": "5d9c0000-0000-4000-8000-000000000002",
+        "memberId": "a1b20000-0000-4000-8000-000000000003",
+        "rewardId": "ten-off",
+        "pointsCost": 500,
+        "perkType": "amount_off",
+        "grantId": "9e8d0000-0000-4000-8000-000000000005",
+        "balance": 100
+      }
+    }
+  },
+  {
+    "key": "club.joined",
+    "group": "Sales",
+    "name": "Club joined",
+    "description": "A buyer joined your loyalty club (never who).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "club.joined",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.club.joined trigger item"
+      }
+    }
+  },
+  {
+    "key": "referral.activated",
+    "group": "Sales",
+    "name": "Referral activated",
+    "description": "Somebody you referred became active.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "referral.activated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.referral.activated trigger item"
       }
     }
   },
@@ -688,6 +1739,182 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "listing.published",
+    "group": "Listings",
+    "name": "Listing published",
+    "description": "A listing went live on a marketplace: the platform listing id and its URL.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.published",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.published trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.publish_failed",
+    "group": "Listings",
+    "name": "Publish failed",
+    "description": "A listing could not be published on a marketplace: the platform and a plain reason (never the raw marketplace error).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.publish_failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.publish_failed trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.price_dropped",
+    "group": "Listings",
+    "name": "Price dropped",
+    "description": "A listing price went down: the old and new price in cents and the drop.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.price_dropped",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.price_dropped trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.delisted_externally",
+    "group": "Listings",
+    "name": "Ended on the marketplace",
+    "description": "A listing was ended on the marketplace itself, outside Crossly.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.delisted_externally",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.delisted_externally trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.drift_detected",
+    "group": "Listings",
+    "name": "Listing drifted",
+    "description": "A live listing no longer matches Crossly: which fields differ.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.drift_detected",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.drift_detected trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.found_untracked",
+    "group": "Listings",
+    "name": "Untracked listing found",
+    "description": "A live marketplace listing was found that Crossly does not track yet.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.found_untracked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.found_untracked trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.liked",
+    "group": "Listings",
+    "name": "Listing liked",
+    "description": "A shopper liked or saved one of your listings.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.liked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.liked trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.commented",
+    "group": "Listings",
+    "name": "Listing commented",
+    "description": "A shopper commented on one of your listings.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.commented",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.commented trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.watcher_added",
+    "group": "Listings",
+    "name": "Watcher added",
+    "description": "A shopper started watching one of your listings.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.watcher_added",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.watcher_added trigger item"
+      }
+    }
+  },
+  {
+    "key": "listing.app_unlinked",
+    "group": "Listings",
+    "name": "App unlinked a listing",
+    "description": "A developer app stopped managing one of your listings (the listing stays live).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "listing.app_unlinked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.listing.app_unlinked trigger item"
+      }
+    }
+  },
+  {
+    "key": "bulk_batch.completed",
+    "group": "Listings",
+    "name": "Bulk batch finished",
+    "description": "A bulk publish, edit or delist batch finished: how many succeeded and failed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "bulk_batch.completed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.bulk_batch.completed trigger item"
+      }
+    }
+  },
+  {
+    "key": "inventory.created",
+    "group": "Inventory",
+    "name": "Item created",
+    "description": "An inventory item was created, from any path (the dashboard, an import, the API, a vault purchase): its id, SKU, title and starting stock.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "inventory.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "inventoryItemId": "3f4a7d9c-2b8e-4a1f-9c6d-1e2f3a4b5c6d",
+        "sku": "LEV-501-3232",
+        "itemName": "Levi's 501 Original, 32x32",
+        "quantity": 1,
+        "quantityAvailable": 1,
+        "quantityReserved": 0,
+        "quantitySold": 0,
+        "soldOut": false,
+        "createdAt": "2026-05-22T19:08:42.300Z"
+      }
+    }
+  },
+  {
     "key": "inventory.quantity_changed",
     "group": "Inventory",
     "name": "Stock changed",
@@ -709,6 +1936,297 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
         "saleId": "f9e8d7c6-b5a4-3210-9876-543210fedcba",
         "platform": "poshmark",
         "changedAt": "2026-05-22T19:08:42.300Z"
+      }
+    }
+  },
+  {
+    "key": "inventory.low_stock",
+    "group": "Inventory",
+    "name": "Stock low",
+    "description": "An item's available quantity fell to or under its low-stock level.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "inventory.low_stock",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.inventory.low_stock trigger item"
+      }
+    }
+  },
+  {
+    "key": "inventory.zero_qty",
+    "group": "Inventory",
+    "name": "Out of stock",
+    "description": "An item's available quantity reached zero.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "inventory.zero_qty",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.inventory.zero_qty trigger item"
+      }
+    }
+  },
+  {
+    "key": "inventory.restocked",
+    "group": "Inventory",
+    "name": "Restocked",
+    "description": "An item came back in stock: a return, a recount or a restock.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "inventory.restocked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.inventory.restocked trigger item"
+      }
+    }
+  },
+  {
+    "key": "restock_prompt.created",
+    "group": "Inventory",
+    "name": "Restock suggested",
+    "description": "Crossly suggests restocking an item that keeps selling.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "restock_prompt.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.restock_prompt.created trigger item"
+      }
+    }
+  },
+  {
+    "key": "catalog_match.proposed",
+    "group": "Inventory",
+    "name": "Catalog match proposed",
+    "description": "Crossly proposes linking an item to a catalog product by its identifier.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "catalog_match.proposed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.catalog_match.proposed trigger item"
+      }
+    }
+  },
+  {
+    "key": "grading.slab_graded",
+    "group": "Inventory",
+    "name": "Slab graded",
+    "description": "A graded slab came back: the grader, grade and cert number on the item.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "grading.slab_graded",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.grading.slab_graded trigger item"
+      }
+    }
+  },
+  {
+    "key": "passport.created",
+    "group": "Inventory",
+    "name": "Passport created",
+    "description": "A product passport was made: a draft in the create flow, or one issued in a single step.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-1d4a-4c8e-9b7a-0e5f2d1c4a90",
+        "code": "K7M2QXPR4T",
+        "inventoryItemId": "a1b2c3d4-0000-4000-8000-000000000001",
+        "status": "draft",
+        "source": "web",
+        "occurredAt": "2026-11-26T12:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.activated",
+    "group": "Inventory",
+    "name": "Passport live",
+    "description": "A passport went live: its page opens for anyone who scans the tag or QR.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.activated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "inventoryItemId": "a1b2c3d4-…",
+        "status": "active",
+        "source": "web",
+        "occurredAt": "2026-11-26T12:05:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.tag_bound",
+    "group": "Inventory",
+    "name": "Passport tag bound",
+    "description": "An NFC tag was written and bound to a passport, and whether it was made read-only.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.tag_bound",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "locked": true,
+        "source": "phone",
+        "occurredAt": "2026-11-26T12:03:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.printed",
+    "group": "Inventory",
+    "name": "Passport labels printed",
+    "description": "Passport labels were printed: sent to your printer agent, or made as a PDF.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.printed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "template": "sticker-2in",
+        "mode": "agent",
+        "jobId": "9d8c7b6a-…",
+        "source": "web",
+        "occurredAt": "2026-11-26T12:04:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.custody_changed",
+    "group": "Inventory",
+    "name": "Passport custody changed",
+    "description": "The item moved into or out of the Crossly vault, or a grading cert was attached.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.custody_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "custody": "in_vault",
+        "source": "system",
+        "occurredAt": "2026-12-01T10:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "passport.revoked",
+    "group": "Inventory",
+    "name": "Passport revoked",
+    "description": "A passport was revoked before the item sold (a lost or misprinted tag).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "passport.revoked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "passportId": "3b0f6c2e-…",
+        "code": "K7M2QXPR4T",
+        "status": "revoked",
+        "source": "web",
+        "occurredAt": "2026-11-26T13:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "vault.shipment_created",
+    "group": "Inventory",
+    "name": "Sent to the vault",
+    "description": "You sent items to the Crossly vault: one box on a prepaid label, or a drop-off at a partner with its counter code.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "vault.shipment_created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "shipmentId": "3a1f0000-0000-4000-8000-000000000001",
+        "method": "dropoff",
+        "units": 3,
+        "dropoffCode": "DOK7Q2MX"
+      }
+    }
+  },
+  {
+    "key": "vault.unit_received",
+    "group": "Inventory",
+    "name": "Vault received a unit",
+    "description": "A unit you sent in reached the vault shelf: its location and the inventory item it came from.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "vault.unit_received",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "vaultItemId": "5c2e0000-0000-4000-8000-000000000002",
+        "inventoryItemId": "00000000-0000-4000-8000-000000000004",
+        "location": "Crossly Vault"
+      }
+    }
+  },
+  {
+    "key": "grading.order_paid",
+    "group": "Inventory",
+    "name": "Grading submission paid",
+    "description": "A grading submission through Crossly was paid: its grader, service, card count and total.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "grading.order_paid",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "orderId": "7c2e0000-0000-4000-8000-000000000001",
+        "number": "GR-7Q2MXA",
+        "graderName": "PSA",
+        "tierName": "Value",
+        "cards": 12,
+        "totalCents": 37800,
+        "status": "paid"
+      }
+    }
+  },
+  {
+    "key": "grading.order_status_changed",
+    "group": "Inventory",
+    "name": "Grading submission moved",
+    "description": "A grading submission moved on: shipped to the grader, received, grading, graded or back in your vault.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "grading.order_status_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "orderId": "7c2e0000-0000-4000-8000-000000000001",
+        "number": "GR-7Q2MXA",
+        "graderName": "PSA",
+        "tierName": "Value",
+        "cards": 12,
+        "totalCents": 37800,
+        "status": "graded"
+      }
+    }
+  },
+  {
+    "key": "grading.card_graded",
+    "group": "Inventory",
+    "name": "Card graded",
+    "description": "A card in a grading submission came back with its grade and cert number; the grade is on the inventory item and its listings.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "grading.card_graded",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "orderId": "7c2e0000-0000-4000-8000-000000000001",
+        "number": "GR-7Q2MXA",
+        "graderName": "PSA",
+        "tierName": "Value",
+        "submissionId": "9d4b0000-0000-4000-8000-000000000002",
+        "title": "1999 Pokemon Base Set Charizard #4",
+        "grade": "9",
+        "certNumber": "81234567",
+        "inventoryItemId": "1b2c0000-0000-4000-8000-000000000003"
       }
     }
   },
@@ -795,6 +2313,34 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "offer.updated",
+    "group": "Offers",
+    "name": "Offer updated",
+    "description": "An offer changed: the buyer raised it, or it expired or was withdrawn.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "offer.updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.offer.updated trigger item"
+      }
+    }
+  },
+  {
+    "key": "trade_block.offer_received",
+    "group": "Offers",
+    "name": "Trade Block offer received",
+    "description": "Somebody offered on one of your Trade Block posts.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "trade_block.offer_received",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.trade_block.offer_received trigger item"
+      }
+    }
+  },
+  {
     "key": "message.received",
     "group": "Messages",
     "name": "Message received",
@@ -812,6 +2358,132 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "buyer.question",
+    "group": "Messages",
+    "name": "Buyer question",
+    "description": "A buyer message the inbox read as a question about an item.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "buyer.question",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.buyer.question trigger item"
+      }
+    }
+  },
+  {
+    "key": "buyer.bundle_request",
+    "group": "Messages",
+    "name": "Bundle request",
+    "description": "A buyer asked for a bundle of several of your items.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "buyer.bundle_request",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.buyer.bundle_request trigger item"
+      }
+    }
+  },
+  {
+    "key": "video_request.received",
+    "group": "Messages",
+    "name": "Video request",
+    "description": "A buyer asked for a video of an item.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "video_request.received",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.video_request.received trigger item"
+      }
+    }
+  },
+  {
+    "key": "market.competitor_underprice",
+    "group": "Market",
+    "name": "Competitor under your price",
+    "description": "A comparable listing elsewhere is priced under yours: their price and the gap.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "market.competitor_underprice",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.market.competitor_underprice trigger item"
+      }
+    }
+  },
+  {
+    "key": "comp_watchlist.hit",
+    "group": "Market",
+    "name": "Watchlist hit",
+    "description": "A comp on your watchlist matched: the price and where.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "comp_watchlist.hit",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.comp_watchlist.hit trigger item"
+      }
+    }
+  },
+  {
+    "key": "price_scout.drop",
+    "group": "Market",
+    "name": "Price Scout drop",
+    "description": "Price Scout saw a market price drop for something you follow.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "price_scout.drop",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.price_scout.drop trigger item"
+      }
+    }
+  },
+  {
+    "key": "reprice.proposed",
+    "group": "Market",
+    "name": "Reprice proposed",
+    "description": "A repricing rule proposes a new price that waits for your approval: old and new price in cents.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "reprice.proposed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.reprice.proposed trigger item"
+      }
+    }
+  },
+  {
+    "key": "sale_event.started",
+    "group": "Market",
+    "name": "Sale started",
+    "description": "One of your sales events started: the discount and its platforms.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "sale_event.started",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.sale_event.started trigger item"
+      }
+    }
+  },
+  {
+    "key": "sale_event.ended",
+    "group": "Market",
+    "name": "Sale ended",
+    "description": "One of your sales events ended.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "sale_event.ended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.sale_event.ended trigger item"
+      }
+    }
+  },
+  {
     "key": "connection.disconnected",
     "group": "Account",
     "name": "Connection lost",
@@ -825,6 +2497,144 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
         "accountSlot": 1,
         "reason": "session_expired",
         "detectedAt": "2026-09-11T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "connection.lost",
+    "group": "Account",
+    "name": "Connection lost (detail)",
+    "description": "A marketplace connection stopped working: the platform, account slot and a plain reason.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "connection.lost",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.connection.lost trigger item"
+      }
+    }
+  },
+  {
+    "key": "connection.degraded",
+    "group": "Account",
+    "name": "Connection degraded",
+    "description": "A marketplace connection is failing some calls: syncing is slower or partial.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "connection.degraded",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.connection.degraded trigger item"
+      }
+    }
+  },
+  {
+    "key": "connection.restored",
+    "group": "Account",
+    "name": "Connection restored",
+    "description": "A marketplace connection works again.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "connection.restored",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.connection.restored trigger item"
+      }
+    }
+  },
+  {
+    "key": "connection.session_expiring",
+    "group": "Account",
+    "name": "Session expiring",
+    "description": "A marketplace session expires soon; sign in again to keep it syncing.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "connection.session_expiring",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.connection.session_expiring trigger item"
+      }
+    }
+  },
+  {
+    "key": "selling_limit.reached",
+    "group": "Account",
+    "name": "Selling limit reached",
+    "description": "A marketplace selling limit was reached: the platform and the limit.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "selling_limit.reached",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.selling_limit.reached trigger item"
+      }
+    }
+  },
+  {
+    "key": "import.completed",
+    "group": "Account",
+    "name": "Import finished",
+    "description": "An import of listings or inventory finished: counts imported, merged and skipped.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "import.completed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.import.completed trigger item"
+      }
+    }
+  },
+  {
+    "key": "magic.draft_ready",
+    "group": "Account",
+    "name": "Magic List draft ready",
+    "description": "A Magic List draft is ready to review and publish.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "magic.draft_ready",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.magic.draft_ready trigger item"
+      }
+    }
+  },
+  {
+    "key": "shop.followed",
+    "group": "Account",
+    "name": "Shop followed",
+    "description": "A shopper followed your Crossly shop (never who).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "shop.followed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "…": "the on.shop.followed trigger item"
+      }
+    }
+  },
+  {
+    "key": "billing.usage_threshold",
+    "group": "Account",
+    "name": "Plan usage threshold",
+    "description": "A metered limit of a store's plan reached 75%, 90% or 100%: the limit, used of limit and whether low-priority workflows are held.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "billing.usage_threshold",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "storefrontId": "…",
+        "usageKey": "crosspostsPerMonth",
+        "label": "Crossposts this month",
+        "level": 90,
+        "used": 450,
+        "limit": 500,
+        "percentUsed": 90,
+        "tier": "starter",
+        "upgradeTier": "pro",
+        "resetsAt": "2026-12-01T00:00:00.000Z",
+        "pooled": false,
+        "atLimit": "notify",
+        "pausedLowPriority": false
       }
     }
   },
@@ -847,6 +2657,100 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "workflow.event",
+    "group": "Account",
+    "name": "Workflow event",
+    "description": "A workflow sent an event with \"Send to my webhooks\".",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "workflow.event",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "name": "price_alert",
+        "workflowId": "8c7b6a59-4d3e-2f1a-0b9c-8d7e6f5a4b3c",
+        "runId": "1d2e3f4a-5b6c-7d8e-9f0a-1b2c3d4e5f6a",
+        "nodeId": "emit",
+        "data": {
+          "sku": "A1"
+        }
+      }
+    }
+  },
+  {
+    "key": "detected_event.acted",
+    "group": "Account",
+    "name": "Event handled",
+    "description": "A detected-events rule ran its plan on an inbound event (a sale, an order update, an ended listing...): the kind, the rule and the steps.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "detected_event.acted",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "5b2c9d1e-3f4a-4b6c-8d7e-9f0a1b2c3d4e",
+        "status": "acted",
+        "kind": "sale",
+        "platform": "ebay",
+        "channel": "platform_webhook",
+        "ruleId": "default:sale.linked",
+        "storefrontId": "0a1b2c3d-4e5f-6789-abcd-ef0123456789",
+        "actions": [
+          "record_sale",
+          "decrement_stock",
+          "delist_siblings"
+        ],
+        "title": "Wool coat"
+      }
+    }
+  },
+  {
+    "key": "detected_event.asked",
+    "group": "Account",
+    "name": "Event needs you",
+    "description": "A detected-events rule is waiting for you to confirm what to do with an inbound event.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "detected_event.asked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platformListingId": "2f1e0d9c-8b7a-6f5e-4d3c-2b1a0f9e8d7c",
+        "via": "room:ann-vintage",
+        "buyerUserId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d"
+      }
+    }
+  },
+  {
+    "key": "detected_event.failed",
+    "group": "Account",
+    "name": "Event step failed",
+    "description": "A step of a detected-events rule failed on an inbound event.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "detected_event.failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platformListingId": "2f1e0d9c-8b7a-6f5e-4d3c-2b1a0f9e8d7c",
+        "via": "room:ann-vintage",
+        "buyerUserId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d"
+      }
+    }
+  },
+  {
+    "key": "detected_event.undone",
+    "group": "Account",
+    "name": "Event undone",
+    "description": "You undid what a detected-events rule did on an inbound event.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "detected_event.undone",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platformListingId": "2f1e0d9c-8b7a-6f5e-4d3c-2b1a0f9e8d7c",
+        "via": "room:ann-vintage",
+        "buyerUserId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d"
+      }
+    }
+  },
+  {
     "key": "vault.alert",
     "group": "Account",
     "name": "Vault alert",
@@ -856,11 +2760,340 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
       "type": "vault.alert",
       "created": "2026-05-25T17:08:42.110Z",
       "data": {
-        "packageId": "6f1e2d3c-4b5a-6978-8a9b-0c1d2e3f4a5b",
-        "slug": "tap-duel",
-        "name": "Tap Duel",
-        "place": "commons",
-        "newPlayersToday": 2
+        "alertId": "7f0c1d3e-0000-4000-8000-000000000001",
+        "kind": "price",
+        "title": "PSA 10 Charizard: bid crossed $400",
+        "body": "Best bid is now $405.",
+        "url": "https://crossly.net/trading/…",
+        "createdAt": "2026-10-09T12:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "vault.auto_buy_purchased",
+    "group": "Account",
+    "name": "Auto-buy purchase",
+    "description": "Auto-buy with payouts bought a unit from your want list into your vault: the item and what was paid.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "vault.auto_buy_purchased",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "bookKey": "variant:6f1e…|PSA 10",
+        "name": "Charizard Base Set Holo",
+        "paidCents": 38900,
+        "orderId": "9b7d0000-0000-4000-8000-000000000003"
+      }
+    }
+  },
+  {
+    "key": "funding.application_decided",
+    "group": "Account",
+    "name": "Funding application decided",
+    "description": "Your Crossly Funding application was approved, waitlisted, declined or sent to review, with every reason.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.application_decided",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "applicationId": "8a9b0c1d-2e3f-4a5b-8c6d-7e8f9a0b1c2d",
+        "status": "approved",
+        "previewLimitCents": 500000,
+        "reasons": []
+      }
+    }
+  },
+  {
+    "key": "funding.waitlist_promoted",
+    "group": "Account",
+    "name": "Funding line opened from the waitlist",
+    "description": "The funding pool was funded and your waitlisted line opened.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.waitlist_promoted",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "applicationId": "8a9b0c1d-2e3f-4a5b-8c6d-7e8f9a0b1c2d",
+        "creditLineId": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e"
+      }
+    }
+  },
+  {
+    "key": "funding.draw_requested",
+    "group": "Account",
+    "name": "Draw requested",
+    "description": "A team member requested a draw that needs approval under your spend controls.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.draw_requested",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "drawId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+        "cents": 120000,
+        "use": "verified_wholesaler",
+        "requestedByUserId": "3d4e5f6a-7b8c-4d9e-0f1a-2b3c4d5e6f7a",
+        "approvalsNeeded": 2
+      }
+    }
+  },
+  {
+    "key": "funding.draw_decided",
+    "group": "Account",
+    "name": "Draw approved or rejected",
+    "description": "An approver approved or rejected a held draw.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.draw_decided",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "drawId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+        "decision": "approve",
+        "stage": "approved",
+        "approverUserId": "4e5f6a7b-8c9d-4e0f-1a2b-3c4d5e6f7a8b"
+      }
+    }
+  },
+  {
+    "key": "funding.draw_disbursed",
+    "group": "Account",
+    "name": "Draw disbursed",
+    "description": "Restricted funding CBX was granted for a draw; the debt and its due date start now.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.draw_disbursed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "drawId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+        "cents": 120000,
+        "use": "verified_wholesaler",
+        "dueAt": "2026-12-25T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "funding.draw_spent",
+    "group": "Account",
+    "name": "Draw spent",
+    "description": "Funding CBX was spent on an approved use (a wholesale order, labels, ads, fees).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.draw_spent",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "drawId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+        "cents": 120000,
+        "use": "verified_wholesaler",
+        "counterpartyUserId": "5f6a7b8c-9d0e-4f1a-2b3c-4d5e6f7a8b9c"
+      }
+    }
+  },
+  {
+    "key": "funding.repayment_applied",
+    "group": "Account",
+    "name": "Repayment applied",
+    "description": "A repayment (from a payout, a direct payment or CBX) was applied to your line.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.repayment_applied",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "externalId": "payout:po_1QxYz",
+        "cents": 25000,
+        "source": "payout",
+        "outstandingCents": 95000
+      }
+    }
+  },
+  {
+    "key": "funding.due_soon",
+    "group": "Account",
+    "name": "Repayment due soon",
+    "description": "A draw is due within the reminder window.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.due_soon",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "creditLineId": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+        "dueAt": "2026-12-25T00:00:00.000Z",
+        "cents": 95000,
+        "reminder": "due_t7"
+      }
+    }
+  },
+  {
+    "key": "funding.late",
+    "group": "Account",
+    "name": "Repayment late",
+    "description": "A draw passed its due date (and grace period) unpaid.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.late",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "creditLineId": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+        "dueAt": "2026-12-25T00:00:00.000Z",
+        "outstandingCents": 95000,
+        "daysOverdue": 3
+      }
+    }
+  },
+  {
+    "key": "funding.line_frozen",
+    "group": "Account",
+    "name": "Funding line frozen",
+    "description": "Your line was frozen: no new draws until it is brought current. What is drawn is never accelerated.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "funding.line_frozen",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "id": "5c1d2e3f-4a5b-4c7d-8e9f-0a1b2c3d4e5f",
+        "status": "reserved",
+        "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "slug": "canon-ae-1",
+        "startDate": "2026-12-04",
+        "endDate": "2026-12-07",
+        "days": 4,
+        "unit": 1,
+        "rentCents": 6000,
+        "depositCents": 20000,
+        "lateFeeCents": 0,
+        "claimCents": 0,
+        "at": "2026-11-25T14:02:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "profile.milestone_earned",
+    "group": "Account",
+    "name": "Milestone earned",
+    "description": "You earned a verified milestone shown on your public profile (first sale, 1,000 sales, $100k…), with its share page link.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "profile.milestone_earned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "milestone": "items_1k",
+        "label": "1,000 sold",
+        "tier": "silver",
+        "stat": "items_sold",
+        "threshold": 1000,
+        "shareUrl": "https://crossly.net/seller/acme/milestone/items_1k"
+      }
+    }
+  },
+  {
+    "key": "wholesale.access_requested",
+    "group": "Wholesale",
+    "name": "Wholesale access requested",
+    "description": "A business asked to see one of your trade catalogs: who, which catalog and their message.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "wholesale.access_requested",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "requestId": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "catalogId": "1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+        "catalogName": "Denim — trade",
+        "buyerUserId": "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a",
+        "businessName": "Second Story Boutique",
+        "message": "We stock vintage denim in Austin.",
+        "createdAt": "2026-11-25T18:04:11.000Z"
+      }
+    }
+  },
+  {
+    "key": "wholesale.access_decided",
+    "group": "Wholesale",
+    "name": "Wholesale access decided",
+    "description": "An access request was approved (by you or auto-approve) or declined, with the reason given.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "wholesale.access_decided",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "requestId": "7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+        "catalogId": "1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+        "catalogName": "Denim — trade",
+        "buyerUserId": "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a",
+        "decision": "approved",
+        "grantId": "3e4f5a6b-7c8d-4e9f-0a1b-2c3d4e5f6a7b",
+        "declineReason": null,
+        "automatic": false
+      }
+    }
+  },
+  {
+    "key": "invoice.issued",
+    "group": "Wholesale",
+    "name": "Invoice issued",
+    "description": "An on-account invoice was issued for a trade order: number, amount, due date, net days and PO.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "invoice.issued",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "invoiceId": "4f5a6b7c-8d9e-4f0a-1b2c-3d4e5f6a7b8c",
+        "invoiceNumber": "INV-0042",
+        "orderId": "5a6b7c8d-9e0f-4a1b-2c3d-4e5f6a7b8c9d",
+        "buyerUserId": "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a",
+        "status": "open",
+        "totalCents": 48000,
+        "amountPaidCents": 0,
+        "balanceCents": 48000,
+        "netDays": 30,
+        "dueAt": "2026-12-25T00:00:00.000Z",
+        "poReference": "PO-7781"
+      }
+    }
+  },
+  {
+    "key": "invoice.paid",
+    "group": "Wholesale",
+    "name": "Invoice paid",
+    "description": "An invoice was paid in full, recorded by you or paid by the buyer through Crossly.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "invoice.paid",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "invoiceId": "4f5a6b7c-8d9e-4f0a-1b2c-3d4e5f6a7b8c",
+        "invoiceNumber": "INV-0042",
+        "orderId": "5a6b7c8d-9e0f-4a1b-2c3d-4e5f6a7b8c9d",
+        "buyerUserId": "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a",
+        "status": "paid",
+        "totalCents": 48000,
+        "amountPaidCents": 48000,
+        "balanceCents": 0,
+        "netDays": 30,
+        "dueAt": "2026-12-25T00:00:00.000Z",
+        "poReference": "PO-7781",
+        "method": "ach"
+      }
+    }
+  },
+  {
+    "key": "invoice.overdue",
+    "group": "Wholesale",
+    "name": "Invoice overdue",
+    "description": "An open invoice passed its due date unpaid; on-account ordering for that buyer pauses.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "invoice.overdue",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "invoiceId": "4f5a6b7c-8d9e-4f0a-1b2c-3d4e5f6a7b8c",
+        "invoiceNumber": "INV-0042",
+        "orderId": "5a6b7c8d-9e0f-4a1b-2c3d-4e5f6a7b8c9d",
+        "buyerUserId": "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f6a",
+        "status": "overdue",
+        "totalCents": 48000,
+        "amountPaidCents": 12000,
+        "balanceCents": 36000,
+        "netDays": 30,
+        "dueAt": "2026-12-25T00:00:00.000Z",
+        "poReference": "PO-7781"
       }
     }
   },
@@ -881,6 +3114,100 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "world.showroom.created",
+    "group": "World",
+    "name": "Showroom created",
+    "description": "A new showroom was added to one of your stores.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.showroom.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "showroomId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "storefrontId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "position": 1
+      }
+    }
+  },
+  {
+    "key": "world.showroom.updated",
+    "group": "World",
+    "name": "Showroom updated",
+    "description": "A showroom’s name, look, hours, inventory or visibility changed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.showroom.updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "showroomId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "fields": [
+          "visibility"
+        ]
+      }
+    }
+  },
+  {
+    "key": "world.showroom.archived",
+    "group": "World",
+    "name": "Showroom archived",
+    "description": "A showroom was archived (made private, taken off its plots; never deleted).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.showroom.archived",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "showroomId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "reason": "seller"
+      }
+    }
+  },
+  {
+    "key": "world.showroom.billing_failed",
+    "group": "World",
+    "name": "Showroom payment failed",
+    "description": "An extra showroom’s monthly payment did not go through; it closes after the grace period.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.showroom.billing_failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "showroomId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "graceEndsAt": "2026-12-03T00:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "world.placement.assigned",
+    "group": "World",
+    "name": "Showroom placed",
+    "description": "A showroom of yours now stands on a plot you own or rent.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.placement.assigned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "showroomId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "plotId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f"
+      }
+    }
+  },
+  {
+    "key": "world.placement.unassigned",
+    "group": "World",
+    "name": "Showroom taken off a plot",
+    "description": "A showroom of yours no longer stands on a plot: you moved it, a lease ended or a deed lapsed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.placement.unassigned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "showroomId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "plotId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "reason": "seller"
+      }
+    }
+  },
+  {
     "key": "stall.booked",
     "group": "World",
     "name": "Stall booked",
@@ -895,6 +3222,106 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
         "role": "booker",
         "startsAt": "2026-10-09T18:00:00.000Z",
         "endsAt": "2026-10-09T23:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "world.venue.booked",
+    "group": "World",
+    "name": "Venue rented",
+    "description": "You rented a Convention Center hall for a convention: the hall, the days and the rent.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.venue.booked",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "venueBookingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "venueId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "venue": "North Hall",
+        "startsOn": "2026-12-12",
+        "endsOn": "2026-12-13",
+        "totalCents": 40000,
+        "rail": "cash"
+      }
+    }
+  },
+  {
+    "key": "world.convention.created",
+    "group": "World",
+    "name": "Convention created",
+    "description": "You created a convention: its venue, dates, booth tiers and booking mode.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.convention.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "conventionId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "title": "Winter Card Show",
+        "venueBookingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "startsOn": "2026-12-12",
+        "endsOn": "2026-12-13",
+        "bookingMode": "application",
+        "tiers": [
+          {
+            "name": "Table",
+            "size": "small",
+            "priceCents": 1500,
+            "count": 20
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "world.convention.application",
+    "group": "World",
+    "name": "Convention application",
+    "description": "A seller applied for, or booked, a booth at a convention you organise.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.convention.application",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "conventionId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "exhibitorId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "userId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d",
+        "tierId": "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a",
+        "status": "applied"
+      }
+    }
+  },
+  {
+    "key": "world.convention.booth_assigned",
+    "group": "World",
+    "name": "Booth assigned",
+    "description": "A booth at a convention was assigned: to the organiser and to the exhibitor.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.convention.booth_assigned",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "conventionId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "exhibitorId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "userId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d",
+        "boothKey": "A-12",
+        "tierId": "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a"
+      }
+    }
+  },
+  {
+    "key": "world.convention.checked_in",
+    "group": "World",
+    "name": "Exhibitor checked in",
+    "description": "An exhibitor checked in at a convention you organise.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.convention.checked_in",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "conventionId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "exhibitorId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "userId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d",
+        "boothKey": "A-12"
       }
     }
   },
@@ -1033,6 +3460,616 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "world.plot.listed",
+    "group": "World",
+    "name": "Plot listed",
+    "description": "You listed a plot for sale or for rent in the Worlds Market.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.plot.listed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "plotId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "listingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "mode": "sale",
+        "priceCents": 150000
+      }
+    }
+  },
+  {
+    "key": "world.plot.sold",
+    "group": "World",
+    "name": "Plot sold",
+    "description": "A plot changed hands in the Worlds Market: you bought it, or sold it.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.plot.sold",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "plotId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "side": "sold",
+        "priceCents": 150000,
+        "rail": "cash"
+      }
+    }
+  },
+  {
+    "key": "world.plot.rented",
+    "group": "World",
+    "name": "Plot rented",
+    "description": "A store took a lease on your plot, or you took one.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.plot.rented",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "leaseId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "plotId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "side": "owner",
+        "rentWeeklyCents": 5000
+      }
+    }
+  },
+  {
+    "key": "world.plot.lease_ended",
+    "group": "World",
+    "name": "Lease ended",
+    "description": "A lease on a plot ended: by you, the other side, or a week of unpaid rent.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.plot.lease_ended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "leaseId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "plotId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "reason": "rent_unpaid"
+      }
+    }
+  },
+  {
+    "key": "world.street.listed",
+    "group": "World",
+    "name": "Street listed",
+    "description": "You listed a street you own for sale in the Worlds Market.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.street.listed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "streetId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "listingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "priceCents": 900000
+      }
+    }
+  },
+  {
+    "key": "world.street.sold",
+    "group": "World",
+    "name": "Street sold",
+    "description": "A street changed hands in the Worlds Market.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.street.sold",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "streetId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "side": "bought",
+        "priceCents": 900000,
+        "rail": "cbx"
+      }
+    }
+  },
+  {
+    "key": "world.street.application_decided",
+    "group": "World",
+    "name": "Street application decided",
+    "description": "An application to open on a street was approved or denied.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.street.application_decided",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "admissionId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "street": "collectors-row",
+        "accepted": true
+      }
+    }
+  },
+  {
+    "key": "world.trespass.added",
+    "group": "World",
+    "name": "Trespass added",
+    "description": "You banned someone from a room or from all your property.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.trespass.added",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "scope": "place",
+        "placeSlug": "ann-vintage",
+        "bannedUserId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d"
+      }
+    }
+  },
+  {
+    "key": "world.trespass.removed",
+    "group": "World",
+    "name": "Trespass removed",
+    "description": "You lifted a ban from a room or from all your property.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.trespass.removed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "placeSlug": "ann-vintage",
+        "bannedUserId": "6a5b4c3d-2e1f-0a9b-8c7d-6e5f4a3b2c1d"
+      }
+    }
+  },
+  {
+    "key": "world.job.posted",
+    "group": "World",
+    "name": "Job posted",
+    "description": "A job you posted for a showroom, stall or convention is open.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.job.posted",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "postingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "visibility": "public",
+        "place": "ann-vintage"
+      }
+    }
+  },
+  {
+    "key": "world.job.applied",
+    "group": "World",
+    "name": "Job application",
+    "description": "Somebody applied for one of your Crossly World jobs.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.job.applied",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "postingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "applicationId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "autoAccepted": false
+      }
+    }
+  },
+  {
+    "key": "world.job.accepted",
+    "group": "World",
+    "name": "Job accepted",
+    "description": "An employer accepted you for a Crossly World job (or you were approved automatically).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.job.accepted",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "postingId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "shifts": [
+          "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a"
+        ]
+      }
+    }
+  },
+  {
+    "key": "world.shift.checked_in",
+    "group": "World",
+    "name": "Shift checked in",
+    "description": "A worker checked in to one of your shifts in the world.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.shift.checked_in",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "shiftId": "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a",
+        "assignmentId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c"
+      }
+    }
+  },
+  {
+    "key": "world.shift.completed",
+    "group": "World",
+    "name": "Shift worked",
+    "description": "A shift ended worked: the presence the server saw, and the pay.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.shift.completed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "shiftId": "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a",
+        "assignmentId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "presentSeconds": 7140
+      }
+    }
+  },
+  {
+    "key": "world.shift.no_show",
+    "group": "World",
+    "name": "Shift no-show",
+    "description": "A worker missed a shift: the reputation penalty and whether they were blocked.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.shift.no_show",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "shiftId": "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a",
+        "assignmentId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c",
+        "penaltyTenths": 5,
+        "blocked": false
+      }
+    }
+  },
+  {
+    "key": "world.rating.created",
+    "group": "World",
+    "name": "Work rating",
+    "description": "A worker rated you as an employer, or you rated a worker.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.rating.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "side": "employer",
+        "shiftId": "5d4c3b2a-1f0e-9d8c-7b6a-5f4e3d2c1b0a",
+        "assignmentId": "1f0e9d8c-7b6a-5f4e-3d2c-1b0a9f8e7d6c"
+      }
+    }
+  },
+  {
+    "key": "world.attendant.action",
+    "group": "World",
+    "name": "Attendant action",
+    "description": "Your AI attendant quoted a price, held an item or asked for a human.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.attendant.action",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "attendantId": "3e2d1c0b-9a8f-7e6d-5c4b-3a2f1e0d9c8b",
+        "sceneId": "9b8a7f6e-5d4c-3b2a-1f0e-9d8c7b6a5f4e",
+        "action": "hold",
+        "itemId": "7c6b5a4f-3e2d-1c0b-9a8f-7e6d5c4b3a2f",
+        "quoteCents": null,
+        "holdMinutes": 30
+      }
+    }
+  },
+  {
+    "key": "world.hunt_built",
+    "group": "World",
+    "name": "Scavenger hunt live",
+    "description": "A scavenger hunt you built in the World was published: its event, place, coins and end.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.hunt_built",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "huntId": "3f8c2a1e-6b1d-4c3e-9a57-1d2e3f4a5b6c",
+        "eventId": "9b1d2c3e-4f5a-4b6c-8d7e-0f1a2b3c4d5e",
+        "title": "Spring coin hunt",
+        "place": "maya-vintage",
+        "coins": 6,
+        "endsAt": "2026-12-01T18:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "world.hunt_won",
+    "group": "World",
+    "name": "Scavenger hunt won",
+    "description": "A player finished your scavenger hunt in a winning place and was given its rewards.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.hunt_won",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "huntId": "3f8c2a1e-6b1d-4c3e-9a57-1d2e3f4a5b6c",
+        "eventId": "9b1d2c3e-4f5a-4b6c-8d7e-0f1a2b3c4d5e",
+        "place": 1,
+        "winners": 10,
+        "player": "j***e",
+        "rewards": [
+          "discount_code",
+          "bucks"
+        ]
+      }
+    }
+  },
+  {
+    "key": "world.break_live",
+    "group": "World",
+    "name": "Pack break live",
+    "description": "A pack break went live on your in-world stage.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.break_live",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "breakId": "7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d",
+        "eventId": "9b1d2c3e-4f5a-4b6c-8d7e-0f1a2b3c4d5e",
+        "title": "Prizm hobby box",
+        "place": "maya-vintage",
+        "spotsSold": 28,
+        "spots": 30
+      }
+    }
+  },
+  {
+    "key": "world.break_ended",
+    "group": "World",
+    "name": "Pack break ended",
+    "description": "A pack break came off your in-world stage: spots sold and hits revealed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.break_ended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "breakId": "7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d",
+        "eventId": "9b1d2c3e-4f5a-4b6c-8d7e-0f1a2b3c4d5e",
+        "spotsSold": 30,
+        "hits": 12
+      }
+    }
+  },
+  {
+    "key": "world.cosmetic_purchased",
+    "group": "World",
+    "name": "Cosmetic bought in the World",
+    "description": "You bought decor or a cosmetic in the in-world store (COSM or CBX; never a card).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "world.cosmetic_purchased",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "cosmeticId": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b",
+        "rail": "cosm",
+        "quantity": 2,
+        "source": "store"
+      }
+    }
+  },
+  {
+    "key": "drop.scheduled",
+    "group": "Branding",
+    "name": "Drop scheduled",
+    "description": "A drop of yours was scheduled (or approved after review): when it is announced, counts down and goes live.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.scheduled",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "name": "Spring capsule",
+        "format": "waves",
+        "placements": [
+          "shop",
+          "world"
+        ],
+        "announceAt": "2026-12-01T17:00:00.000Z",
+        "countdownAt": "2026-12-03T17:00:00.000Z",
+        "dropAt": "2026-12-04T17:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "drop.live",
+    "group": "Branding",
+    "name": "Drop live",
+    "description": "A drop of yours went live.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.live",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "name": "Spring capsule",
+        "dropAt": "2026-12-04T17:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "drop.paused",
+    "group": "Branding",
+    "name": "Drop paused",
+    "description": "A live drop of yours was paused (and `resumed: true` when it starts again).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.paused",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "name": "Spring capsule",
+        "resumed": false
+      }
+    }
+  },
+  {
+    "key": "drop.wave_released",
+    "group": "Branding",
+    "name": "Drop wave released",
+    "description": "The next wave of a drop went on sale: its position and units.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.wave_released",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "position": 2,
+        "units": 50
+      }
+    }
+  },
+  {
+    "key": "drop.sold_out",
+    "group": "Branding",
+    "name": "Drop sold out",
+    "description": "Every unit of a drop sold.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.sold_out",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "name": "Spring capsule",
+        "sold": 150
+      }
+    }
+  },
+  {
+    "key": "drop.ended",
+    "group": "Branding",
+    "name": "Drop ended",
+    "description": "A drop ended: units sold, and what happened to the leftovers.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.ended",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "name": "Spring capsule",
+        "sold": 120,
+        "leftovers": "relist"
+      }
+    }
+  },
+  {
+    "key": "drop.raffle_drawn",
+    "group": "Branding",
+    "name": "Drop raffle drawn",
+    "description": "A drop raffle was drawn: winners and entries (counts, never who).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.raffle_drawn",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "entries": 840,
+        "winners": 50
+      }
+    }
+  },
+  {
+    "key": "drop.restock_run_started",
+    "group": "Branding",
+    "name": "Restock run started",
+    "description": "A sold-out or ended drop seeded a link-only group buy for its waitlist: the pool, its goal and the priority window (counts, never who).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "drop.restock_run_started",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "dropId": "7a6f5e4d-3c2b-1a0f-9e8d-7c6b5a4f3e2d",
+        "groupBuyId": "0b5b6a8e-0000-4000-8000-000000000001",
+        "goal": 40,
+        "closesAt": "2026-12-10T00:00:00.000Z",
+        "priorityUntil": "2026-12-02T00:00:00.000Z",
+        "entrantsNotified": 212
+      }
+    }
+  },
+  {
+    "key": "event.published",
+    "group": "Branding",
+    "name": "Event published",
+    "description": "An event of yours was published.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "event.published",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "9c8b7a6f-5e4d-3c2b-1a0f-9e8d7c6b5a4f",
+        "slug": "spring-launch-x1y2z3",
+        "title": "Spring launch",
+        "startsAt": "2026-12-04T19:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "event.updated",
+    "group": "Branding",
+    "name": "Event changed",
+    "description": "A published event of yours was changed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "event.updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "9c8b7a6f-5e4d-3c2b-1a0f-9e8d7c6b5a4f",
+        "slug": "spring-launch-x1y2z3",
+        "title": "Spring launch",
+        "startsAt": "2026-12-04T19:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "event.cancelled",
+    "group": "Branding",
+    "name": "Event cancelled",
+    "description": "An event of yours was cancelled, with the reason.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "event.cancelled",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "9c8b7a6f-5e4d-3c2b-1a0f-9e8d7c6b5a4f",
+        "title": "Spring launch",
+        "reason": "Venue closed"
+      }
+    }
+  },
+  {
+    "key": "event.rsvp",
+    "group": "Branding",
+    "name": "Event RSVP",
+    "description": "Somebody RSVPed to (or took back an RSVP to) an event of yours.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "event.rsvp",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "9c8b7a6f-5e4d-3c2b-1a0f-9e8d7c6b5a4f",
+        "rsvp": "going"
+      }
+    }
+  },
+  {
+    "key": "event.ticket_issued",
+    "group": "Branding",
+    "name": "Ticket issued",
+    "description": "A ticket to an event of yours was issued: the tier and price.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "event.ticket_issued",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "9c8b7a6f-5e4d-3c2b-1a0f-9e8d7c6b5a4f",
+        "ticketId": "1a0f9e8d-7c6b-5a4f-3e2d-1c0b9a8f7e6d",
+        "tier": "General",
+        "priceCents": 2500
+      }
+    }
+  },
+  {
+    "key": "event.checked_in",
+    "group": "Branding",
+    "name": "Ticket checked in",
+    "description": "A ticket to an event of yours was checked in at the door.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "event.checked_in",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "eventId": "9c8b7a6f-5e4d-3c2b-1a0f-9e8d7c6b5a4f",
+        "ticketId": "1a0f9e8d-7c6b-5a4f-3e2d-1c0b9a8f7e6d",
+        "checkedInAt": "2026-12-04T19:12:00.000Z"
+      }
+    }
+  },
+  {
     "key": "game.reviewed",
     "group": "Builders",
     "name": "Game reviewed",
@@ -1083,8 +4120,7 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
         "packageId": "6f1e2d3c-4b5a-6978-8a9b-0c1d2e3f4a5b",
         "slug": "tap-duel",
         "name": "Tap Duel",
-        "place": "commons",
-        "newPlayersToday": 2
+        "version": "1.2.0"
       }
     }
   },
@@ -1452,6 +4488,270 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
     }
   },
   {
+    "key": "creator.creation_submitted",
+    "group": "Builders",
+    "name": "Creation submitted",
+    "description": "A creation of yours (wearable, 3D object, decor, interactive object, card set, game) was sent to review: its ref, format and name.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.creation_submitted",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "ref": "wearable:5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+        "format": "wearable",
+        "name": "Sunset tee"
+      }
+    }
+  },
+  {
+    "key": "creator.creation_decided",
+    "group": "Builders",
+    "name": "Creation reviewed",
+    "description": "Crossly decided a creation of yours: `decision` approved, changes_requested or rejected, with the reviewer's note.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.creation_decided",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "ref": "wearable:5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+        "format": "wearable",
+        "name": "Sunset tee",
+        "decision": "changes_requested",
+        "note": "The preview is cropped; upload the full front view."
+      }
+    }
+  },
+  {
+    "key": "creator.creation_live",
+    "group": "Builders",
+    "name": "Creation live",
+    "description": "A creation of yours went on sale.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.creation_live",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "ref": "wearable:5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+        "format": "wearable",
+        "name": "Sunset tee"
+      }
+    }
+  },
+  {
+    "key": "creator.creation_paused",
+    "group": "Builders",
+    "name": "Creation paused",
+    "description": "A creation of yours was taken off sale (it can be resumed).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.creation_paused",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "ref": "wearable:5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+        "format": "wearable",
+        "name": "Sunset tee"
+      }
+    }
+  },
+  {
+    "key": "creator.creation_sold",
+    "group": "Builders",
+    "name": "Creation sold",
+    "description": "Somebody bought your creation: the unit (cosm or cash), your amount and the ledger row. Never the buyer.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.creation_sold",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "ref": "wearable:5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+        "format": "wearable",
+        "name": "Sunset tee",
+        "unit": "cosm",
+        "amount": "84",
+        "sourceTable": "cosm_creator_earnings",
+        "sourceRowId": "9f8e7d6c-5b4a-4392-8170-6f5e4d3c2b1a"
+      }
+    }
+  },
+  {
+    "key": "creator.review_created",
+    "group": "Builders",
+    "name": "Creation reviewed by a buyer",
+    "description": "A buyer rated and reviewed your creation: the rating and text, never who.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.review_created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "reviewId": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+        "creationRef": "wearable:5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+        "rating": 5,
+        "body": "Looks great in my room."
+      }
+    }
+  },
+  {
+    "key": "creator.collection_stage_changed",
+    "group": "Builders",
+    "name": "Collection stage changed",
+    "description": "A collection of yours moved a mint stage (designed, eligible, drafted, deploying, live, ended): from, to and the collection id.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "creator.collection_stage_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "collectionId": "launch-3e4f5a6b-7c8d-4e9f-a0b1-c2d3e4f5a6b7",
+        "from": "deploying",
+        "to": "live",
+        "chain": "base",
+        "contract": "0x5a3c9e0b7f2d4c1a8b6e3d0f9c2a7b4e1d8f6c3a"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.created",
+    "group": "Builders",
+    "name": "Game created",
+    "description": "You (or an app acting for you) created a Crossly Carnival game: its id, name and engine.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "engine": "world",
+        "template": "obby",
+        "at": "2026-11-26T10:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.updated",
+    "group": "Builders",
+    "name": "Game details changed",
+    "description": "A game's name, description, genre, tags, devices, languages or social links changed: the fields that changed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "fields": [
+          "tags",
+          "languages"
+        ],
+        "at": "2026-11-26T10:05:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.access_changed",
+    "group": "Builders",
+    "name": "Game access changed",
+    "description": "Who can play a game changed: its visibility (public, unlisted, friends, private) or its playtester list.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.access_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "visibility": "unlisted",
+        "at": "2026-11-26T10:10:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.deleted",
+    "group": "Builders",
+    "name": "Game deleted",
+    "description": "A game was deleted. It stays restorable for 30 days; receipts and reports are kept.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.deleted",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "at": "2026-11-26T11:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.restored",
+    "group": "Builders",
+    "name": "Game restored",
+    "description": "An archived or deleted game was restored; it comes back private.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.restored",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "at": "2026-11-26T11:30:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.purged",
+    "group": "Builders",
+    "name": "Deleted game removed",
+    "description": "A deleted game's 30-day restore window passed: its builds, drafts and meshes were removed for good. Receipts, earnings, reports and bans are kept.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.purged",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "versionsRemoved": 4,
+        "draftsRemoved": 1,
+        "meshesRemoved": 3,
+        "at": "2026-12-26T04:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.transfer_requested",
+    "group": "Builders",
+    "name": "Game transfer requested",
+    "description": "You asked another Crossly account to take over one of your games: the game, the request id and who you asked.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.transfer_requested",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "requestId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+        "toUserId": "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+        "at": "2026-11-26T12:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "carnival_game.transferred",
+    "group": "Builders",
+    "name": "Game ownership transferred",
+    "description": "A game changed owner because the person asked accepted the transfer. Sent to the previous and the new owner; earnings already credited stay put.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "carnival_game.transferred",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "gameId": "0c1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+        "name": "Sky Run",
+        "requestId": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b",
+        "fromUserId": "2a3b4c5d-6e7f-4a8b-9c0d-1e2f3a4b5c6d",
+        "toUserId": "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+        "at": "2026-11-27T09:00:00.000Z"
+      }
+    }
+  },
+  {
     "key": "app.certification_decided",
     "group": "Builders",
     "name": "App certification decided",
@@ -1494,6 +4794,282 @@ export const CROSSLY_EVENTS: CrosslyEvent[] = [
           }
         },
         "notes": "Domain and policies confirmed."
+      }
+    }
+  },
+  {
+    "key": "ads.topup_succeeded",
+    "group": "Ads",
+    "name": "Ad funds added",
+    "description": "A top-up of your ad balance succeeded (manual or auto): the amount, the balance after and the receipt number.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.topup_succeeded",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "topupId": "5b1c…",
+        "amountCents": 2500,
+        "balanceCents": 3120,
+        "trigger": "manual",
+        "receiptNumber": "ADS-R-202611-4F2A9C"
+      }
+    }
+  },
+  {
+    "key": "ads.topup_failed",
+    "group": "Ads",
+    "name": "Ad top-up failed",
+    "description": "A top-up of your ad balance did not go through: the amount and why.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.topup_failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "topupId": "5b1c…",
+        "amountCents": 2500,
+        "trigger": "manual",
+        "reason": "card_declined"
+      }
+    }
+  },
+  {
+    "key": "ads.auto_topup_failed",
+    "group": "Ads",
+    "name": "Auto top-up failed",
+    "description": "Auto top-up could not charge your saved payment method. Campaigns keep serving until the balance runs out.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.auto_topup_failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "amountCents": 2500,
+        "reason": "authentication_required",
+        "balanceCents": 420
+      }
+    }
+  },
+  {
+    "key": "ads.balance_low",
+    "group": "Ads",
+    "name": "Ad balance low",
+    "description": "Your ad balance fell under your auto top-up threshold (or $10 when auto top-up is off).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.balance_low",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "balanceCents": 840,
+        "thresholdCents": 1000,
+        "autoTopup": false
+      }
+    }
+  },
+  {
+    "key": "ads.refund_issued",
+    "group": "Ads",
+    "name": "Ad balance refunded",
+    "description": "Unused paid ad balance was refunded to the card or bank it came from.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.refund_issued",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "amountCents": 1500,
+        "balanceCents": 0,
+        "refunds": 1
+      }
+    }
+  },
+  {
+    "key": "ads.paused_for_funds",
+    "group": "Ads",
+    "name": "Ads paused for funds",
+    "description": "Your campaigns stopped because no billing rail can pay for another click. Add funds to resume.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.paused_for_funds",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "campaignsPaused": 2,
+        "availableCents": 0,
+        "pausedAt": "2026-11-26T10:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "ads.paused_all",
+    "group": "Ads",
+    "name": "All ads paused",
+    "description": "Every ad was paused from Ads quick settings.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.paused_all",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "pausedAt": "2026-11-26T10:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "ads.resumed_all",
+    "group": "Ads",
+    "name": "All ads resumed",
+    "description": "Ads were resumed from Ads quick settings.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.resumed_all",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "resumedAt": "2026-11-26T10:00:00.000Z"
+      }
+    }
+  },
+  {
+    "key": "ads.campaign_created",
+    "group": "Ads",
+    "name": "Campaign created",
+    "description": "A Sponsored Listings campaign was created (launched or saved as a draft).",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.campaign_created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "campaignId": "9a2f…",
+        "name": "Winter coats",
+        "status": "active",
+        "listings": 12
+      }
+    }
+  },
+  {
+    "key": "ads.campaign_updated",
+    "group": "Ads",
+    "name": "Campaign edited",
+    "description": "A Sponsored Listings campaign was edited: which settings changed.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.campaign_updated",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "campaignId": "9a2f…",
+        "name": "Winter coats",
+        "fields": [
+          "dailyBudgetCents",
+          "listings"
+        ]
+      }
+    }
+  },
+  {
+    "key": "ads.campaign_status_changed",
+    "group": "Ads",
+    "name": "Campaign status changed",
+    "description": "A campaign launched, paused, resumed or ended: the status before and after.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.campaign_status_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "campaignId": "9a2f…",
+        "name": "Winter coats",
+        "from": "active",
+        "to": "paused"
+      }
+    }
+  },
+  {
+    "key": "ads.platform_ad_added",
+    "group": "Ads",
+    "name": "Listing promoted on a marketplace",
+    "description": "A listing was added to a campaign on eBay, Depop or another marketplace: the platform, campaign and ad rate.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.platform_ad_added",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platform": "ebay",
+        "campaignId": "1234567890",
+        "change": "added",
+        "platformListingIds": [
+          "2960…"
+        ],
+        "rateBps": 500
+      }
+    }
+  },
+  {
+    "key": "ads.platform_ad_removed",
+    "group": "Ads",
+    "name": "Marketplace promotion stopped",
+    "description": "A listing was taken out of a marketplace campaign.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.platform_ad_removed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platform": "ebay",
+        "campaignId": "1234567890",
+        "change": "removed",
+        "platformListingIds": [
+          "2960…"
+        ]
+      }
+    }
+  },
+  {
+    "key": "ads.platform_ad_failed",
+    "group": "Ads",
+    "name": "Marketplace promotion failed",
+    "description": "The marketplace refused to promote a listing: the platform, campaign and its reason.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.platform_ad_failed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platform": "ebay",
+        "campaignId": "1234567890",
+        "failures": [
+          {
+            "platformListingId": "2960…",
+            "error": "Listing is not eligible"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "key": "ads.platform_campaign_created",
+    "group": "Ads",
+    "name": "Marketplace campaign created",
+    "description": "A campaign was created on a marketplace from Crossly: the platform, name and program.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.platform_campaign_created",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platform": "ebay",
+        "campaignId": "1234567890",
+        "name": "Winter coats",
+        "program": "promoted_listing_rate"
+      }
+    }
+  },
+  {
+    "key": "ads.platform_ad_status_changed",
+    "group": "Ads",
+    "name": "Marketplace promotion status changed",
+    "description": "A marketplace ad went live, paused, ended or was rejected: the status before and after.",
+    "sample": {
+      "id": "9c3e1a2b-4d5f-6789-abcd-ef0123456789",
+      "type": "ads.platform_ad_status_changed",
+      "created": "2026-05-25T17:08:42.110Z",
+      "data": {
+        "platform": "ebay",
+        "platformListingId": "2960…",
+        "listingId": "5e6f…",
+        "campaignId": "1234567890",
+        "from": "pending",
+        "to": "active"
       }
     }
   }
