@@ -5,7 +5,7 @@ Shopify and more, auto-delist everywhere when it sells, and run inventory, order
 
 ## Connect
 
-1. In Crossly, open **Settings → API & webhooks** and create a personal access token.
+1. In Crossly, open **Settings → API & developers → Personal Access Tokens** and create a personal access token.
 2. Give it the scopes your flows need (see the connection help in Activepieces).
 3. Paste the token (`crossly_pat_…`) into the Crossly connection.
 
